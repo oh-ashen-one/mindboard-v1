@@ -1,35 +1,54 @@
-# Mindboard v1
+# Dialed
 
-A small focus timer for macOS 14 or later. Pick up to two priorities and work through them in a single 30, 60 or 90 minute session.
+**[Download Dialed for Mac ↓](https://github.com/oh-ashen-one/mindboard-v1/releases/latest/download/Dialed.zip)** · [Release notes](https://github.com/oh-ashen-one/mindboard-v1/releases/latest)
 
-This repository contains the complete MIT-licensed version 1.0.0. Future versions are planned as proprietary software. The MIT license continues to apply to this release.
+macOS 14 or later · Apple silicon and Intel · Free and open source
+
+The ZIP contains Dialed.app. Expand it and move the app to Applications. The download is ad hoc signed and unnotarized. Gatekeeper rejected it in our distribution check, so macOS may block launch. You can also build from the source below.
+
+![Snooze resting in the Dialed focus window](docs/focus.png)
+
+## Pick one thing
+
+Type what you want to finish and press Return. **Add next** gives you room for one more priority. Save other ideas in **Later**. Snooze puts on headphones while you work. Mark the task done when you finish, at your own pace.
+
+![Dialed showing the current task and next priority](docs/active.png)
+
+## Keep it nearby
+
+Use the island or floating window to keep your task in sight. Click Snooze to return to the dashboard. Right-click the compact window to hide it or save a thought.
+
+![Compact Dialed island](docs/island.png)
+
+| Shortcut | Action |
+| --- | --- |
+| ⌘1 | Focus |
+| ⌘2 | Later |
+| ⌘Return | Finish the current task |
+| ⌘, | Choose Dock, menu bar, motion and compact size |
+
+Dialed saves your tasks and a previous save in local preferences. No sign-in, subscription or permissions are required. This edition has no AI connections, dictation, agent alerts or email integration. It keeps its own data separate from the private beta and the legacy v1 app.
 
 ## Build from source
 
-With the Swift compiler and macOS SDK available via Xcode or Command Line Tools, run these commands from the repository root.
+Use a Mac with Xcode 16 or later or equivalent Command Line Tools. From the repository root run
 
 ```sh
 ./build.sh
-ditto -x -k build/Mindboard.zip build
-open build/Mindboard.app
+ditto -x -k build/Dialed.zip build
+open build/Dialed.app
 ```
 
-The script signs locally with an ad hoc signature. It does not produce a notarized distribution.
-
-## Using Mindboard
-
-- In Dashboard, replace the example titles or use the disclosure buttons to pick recent tasks. Leave a field empty for a single task. Use the arrows to swap order.
-- Start the timer and mark each priority done. Pausing freezes the clock. Ending early carries unfinished titles into the next plan.
-- Floating opens a compact window above other apps. Drag its background to position it.
-- Island sits just below the menu bar and shrinks after three seconds. Hover to reveal controls. Use the diagonal arrows to return to Dashboard.
-- Hide the window with the eye or minus button. Reopen from the menu bar timer or Dock. The menu bar controls Dock visibility. Right-click the Dock icon to restore a hidden menu bar item. Quit with Command-Q from the dashboard.
-
-Session state, up to six recent titles and display preferences stay in local app preferences. Running time continues across sleep and relaunch. There are no accounts, network services, analytics or AI connectors in v1.
-
-## Test the session logic
+Run the local tests with
 
 ```sh
 mkdir -p build
 xcrun swiftc Session.swift Tests.swift -o build/checks
 build/checks
 ```
+
+## License and contact
+
+This edition is MIT licensed. The bundled DM Sans, Fraunces and Caprasimo fonts use the SIL Open Font License. See the notices in Assets. The sleeping turtle was supplied by the project owner. The headphone and star poses were generated from that reference. The menu bar turtle is drawn in Swift.
+
+[Contact Ashen on X](https://x.com/ashen_one)
